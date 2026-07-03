@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoleStyle - Premium Footwear</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loader active" id="loader">
+        <div style="position:relative;display:flex;align-items:center;justify-content:center">
+            <div class="loader-ring"></div>
+            <div class="loader-ring loader-ring-2"></div>
+            <div class="loader-shoe"><i class="fas fa-shoe-prints"></i></div>
+        </div>
+        <div class="loader-title">SoleStyle</div>
+        <div class="loader-subtitle">Premium Footwear</div>
+        <div class="loader-bar-container">
+            <div class="loader-bar"><div class="loader-bar-inner"></div></div>
+            <div class="loader-percentage">Loading Experience...</div>
+        </div>
+    </div>
+
+    <!-- Mouse Follower -->
+    <div class="mouse-follower" id="mouseFollower"></div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- Theme Customizer -->
+    <div class="theme-customizer" id="themeCustomizer">
+        <button class="theme-toggle-btn" id="themeToggleBtn"><i class="fas fa-palette"></i></button>
+        <div class="theme-panel" id="themePanel">
+            <h4>Theme Customizer</h4>
+            <div class="theme-section">
+                <label>Mode</label>
+                <button class="theme-mode-btn" id="darkModeToggle"><i class="fas fa-moon"></i> Dark Mode</button>
+            </div>
+            <div class="theme-section">
+                <label>Primary Color</label>
+                <div class="color-presets">
+                    <button class="color-preset active" style="background:#6c5ce7" data-color="#6c5ce7"></button>
+                    <button class="color-preset" style="background:#e74c3c" data-color="#e74c3c"></button>
+                    <button class="color-preset" style="background:#2ecc71" data-color="#2ecc71"></button>
+                    <button class="color-preset" style="background:#3498db" data-color="#3498db"></button>
+                    <button class="color-preset" style="background:#f39c12" data-color="#f39c12"></button>
+                    <button class="color-preset" style="background:#e91e63" data-color="#e91e63"></button>
+                </div>
+            </div>
+            <div class="theme-section">
+                <label>Font Size</label>
+                <div class="font-size-controls">
+                    <button class="font-btn" data-size="small">A</button>
+                    <button class="font-btn active" data-size="medium">A</button>
+                    <button class="font-btn" data-size="large">A</button>
+                </div>
+            </div>
+            <div class="theme-section">
+                <label>Animations</label>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="animationsToggle" checked>
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Enabled</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div class="modal-overlay" id="compareModal">
+        <div class="modal-content compare-content">
+            <button class="modal-close" id="compareClose">&times;</button>
+            <h3>Compare Products</h3>
+            <div class="compare-grid" id="compareGrid">
+                <div class="compare-placeholder">Select up to 3 products to compare</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Tracking Modal -->
+    <div class="modal-overlay" id="trackModal">
+        <div class="modal-content">
+            <button class="modal-close" id="trackClose">&times;</button>
+            <i class="fas fa-truck modal-icon"></i>
+            <h3>Track Your Order</h3>
+            <p>Enter your order number to track</p>
+            <form id="trackForm">
+                <input type="text" placeholder="Order #SOLE-2026-XXXX" required>
+                <button type="submit" class="btn btn-primary btn-block">Track Order</button>
+            </form>
+            <div class="track-progress" id="trackProgress" style="display:none">
+                <div class="track-steps">
+                    <div class="track-step active"><i class="fas fa-check-circle"></i><span>Ordered</span></div>
+                    <div class="track-step active"><i class="fas fa-box"></i><span>Packed</span></div>
+                    <div class="track-step"><i class="fas fa-truck"></i><span>Shipped</span></div>
+                    <div class="track-step"><i class="fas fa-home"></i><span>Delivered</span></div>
+                </div>
+                <div class="track-bar"><div class="track-fill" style="width:50%"></div></div>
+                <p style="color:var(--success);font-weight:600;margin-top:10px">Estimated delivery: 2-3 business days</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="quickViewModal">
+        <div class="modal-content quick-view-content">
+            <button class="modal-close" id="quickViewClose">&times;</button>
+            <div class="quick-view-grid">
+                <div class="quick-view-image">
+                    <div class="qv-zoom-container" id="qvZoomContainer">
+                        <img id="qvImage" src="" alt="">
+                        <div class="qv-zoom-lens" id="qvZoomLens"></div>
+                        <div class="qv-zoom-result" id="qvZoomResult"></div>
+                    </div>
+                    <div class="qv-thumbnails" id="qvThumbnails"></div>
+                </div>
+                <div class="quick-view-details">
+                    <span class="product-category" id="qvCategory"></span>
+                    <h2 id="qvName"></h2>
+                    <div class="product-rating" id="qvRating"></div>
+                    <div class="product-price" id="qvPrice"></div>
+                    <div class="qv-stock" id="qvStock"><i class="fas fa-check-circle"></i> In Stock</div>
+                    <p id="qvDesc">Premium quality footwear designed for comfort and style.</p>
+                    <div class="qv-size"><h4>Select Size</h4>
+                        <div class="size-options">
+                            <button class="size-btn" data-size="7">7</button>
+                            <button class="size-btn" data-size="8">8</button>
+                            <button class="size-btn active" data-size="9">9</button>
+                            <button class="size-btn" data-size="10">10</button>
+                            <button class="size-btn" data-size="11">11</button>
+                            <button class="size-btn" data-size="12">12</button>
+                        </div>
+                    </div>
+                    <div class="qv-colors"><h4>Color</h4>
+                        <div class="color-options">
+                            <button class="color-btn active" style="background:#2d3436" data-color="Black"></button>
+                            <button class="color-btn" style="background:#ffffff;border:2px solid #ddd" data-color="White"></button>
+                            <button class="color-btn" style="background:#6c5ce7" data-color="Purple"></button>
+                            <button class="color-btn" style="background:#e74c3c" data-color="Red"></button>
+                        </div>
+                    </div>
+                    <div class="qv-qty"><h4>Quantity</h4>
+                        <div class="cart-item-quantity">
+                            <button id="qvQtyMinus"><i class="fas fa-minus"></i></button>
+                            <span id="qvQty">1</span>
+                            <button id="qvQtyPlus"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="qv-actions">
+                        <button class="btn btn-primary btn-block" id="qvAddToCart"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+                        <div class="qv-secondary-actions">
+                            <button class="btn btn-sm" id="qvWishlistBtn"><i class="fas fa-heart"></i> Wishlist</button>
+                            <button class="btn btn-sm" id="qvCompareBtn"><i class="fas fa-chart-bar"></i> Compare</button>
+                            <button class="btn btn-sm" id="qvShareBtn"><i class="fas fa-share-alt"></i> Share</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <a href="#"><i class="fas fa-shoe-prints"></i><span>SoleStyle</span></a>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <button class="icon-btn" id="compareNavBtn" title="Compare"><i class="fas fa-chart-bar"></i><span class="compare-count" id="compareCount">0</span></button>
+                    <button class="icon-btn" id="wishlistBtn" title="Wishlist"><i class="fas fa-heart"></i><span class="wishlist-count" id="wishlistCount">0</span></button>
+                    <button class="icon-btn search-toggle" id="searchToggle"><i class="fas fa-search"></i></button>
+                    <button class="icon-btn cart-btn" id="cartBtn"><i class="fas fa-shopping-bag"></i><span class="cart-count" id="cartCount">0</span></button>
+                    <button class="icon-btn menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                </div>
+            </nav>
+            <div class="live-clock" id="liveClock"></div>
+        </div>
+        <div class="search-bar" id="searchBar">
+            <div class="container">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search shoes, categories, brands..." autocomplete="off">
+                    <button class="voice-search-btn" id="voiceSearchBtn" title="Voice Search"><i class="fas fa-microphone"></i></button>
+                    <button id="searchClose"><i class="fas fa-times"></i></button>
+                    <div class="search-suggestions" id="searchSuggestions"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Add to Cart Bar -->
+    <div class="sticky-cart-bar" id="stickyCartBar">
+        <div class="container">
+            <div class="sticky-cart-info">
+                <img id="stickyCartImg" src="" alt="">
+                <div>
+                    <h4 id="stickyCartName">Product Name</h4>
+                    <span class="current-price" id="stickyCartPrice">$0.00</span>
+                </div>
+            </div>
+            <div class="sticky-cart-actions">
+                <div class="cart-item-quantity">
+                    <button id="stickyQtyMinus"><i class="fas fa-minus"></i></button>
+                    <span id="stickyQty">1</span>
+                    <button id="stickyQtyPlus"><i class="fas fa-plus"></i></button>
+                </div>
+                <button class="btn btn-primary" id="stickyAddToCart"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-slider" id="heroSlider">
+            <div class="slide active" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="container">
+                    <div class="hero-content">
+                        <span class="hero-badge">New Collection</span>
+                        <h1>Step Into Style</h1>
+                        <p>Discover the latest trends in premium footwear. Comfort meets elegance.</p>
+                        <div class="hero-cta">
+                            <a href="#products" class="btn btn-primary">Shop Now</a>
+                            <a href="#reviews" class="btn btn-outline">See Reviews</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="container">
+                    <div class="hero-content">
+                        <span class="hero-badge">Summer Sale</span>
+                        <h1>Up to 50% Off</h1>
+                        <p>Limited time offer on selected styles. Don't miss out!</p>
+                        <div class="hero-cta">
+                            <a href="#products" class="btn btn-primary">View Deals</a>
+                            <a href="#about" class="btn btn-outline">Learn More</a>
+                        </div>
+                        <div class="countdown-timer" id="countdownTimer">
+                            <div class="countdown-item"><span id="cdHours">23</span> Hours</div>
+                            <div class="countdown-item"><span id="cdMinutes">59</span> Min</div>
+                            <div class="countdown-item"><span id="cdSeconds">59</span> Sec</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="container">
+                    <div class="hero-content">
+                        <span class="hero-badge">Athletic Gear</span>
+                        <h1>Run Further</h1>
+                        <p>Performance shoes designed for champions.</p>
+                        <div class="hero-cta">
+                            <a href="#products" class="btn btn-primary">Explore</a>
+                            <a href="#about" class="btn btn-outline">Our Story</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <button class="slider-dot active" data-slide="0"></button>
+            <button class="slider-dot" data-slide="1"></button>
+            <button class="slider-dot" data-slide="2"></button>
+        </div>
+        <button class="slider-arrow prev" id="sliderPrev"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-arrow next" id="sliderNext"><i class="fas fa-chevron-right"></i></button>
+    </section>
+
+    <!-- Live Notification Popup -->
+    <div class="live-notification" id="liveNotification">
+        <img id="liveNotifImg" src="" alt="">
+        <div>
+            <p id="liveNotifMsg">Someone just purchased Air Max Pulse</p>
+            <small id="liveNotifTime">Just now</small>
+        </div>
+        <button class="live-notif-close" id="liveNotifClose">&times;</button>
+    </div>
+
+    <!-- Shipping Progress Bar -->
+    <section class="shipping-bar">
+        <div class="container">
+            <div class="shipping-progress" id="shippingProgress">
+                <i class="fas fa-truck"></i>
+                <span id="shippingMsg">Add <strong>$50.00</strong> more for <strong>FREE Shipping</strong>!</span>
+                <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Shop by Category</h2>
+                <p>Find the perfect pair for every occasion</p>
+            </div>
+            <div class="category-grid">
+                <div class="category-card" data-category="sneakers" style="--i:0">
+                    <div class="category-icon"><i class="fas fa-running"></i></div>
+                    <h3>Sneakers</h3>
+                    <p>Casual & Sport</p>
+                    <span class="category-count">9 items</span>
+                </div>
+                <div class="category-card" data-category="formal" style="--i:1">
+                    <div class="category-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Formal</h3>
+                    <p>Office & Events</p>
+                    <span class="category-count">9 items</span>
+                </div>
+                <div class="category-card" data-category="boots" style="--i:2">
+                    <div class="category-icon"><i class="fas fa-hiking"></i></div>
+                    <h3>Boots</h3>
+                    <p>Outdoor & Winter</p>
+                    <span class="category-count">9 items</span>
+                </div>
+                <div class="category-card" data-category="sandals" style="--i:3">
+                    <div class="category-icon"><i class="fas fa-umbrella-beach"></i></div>
+                    <h3>Sandals</h3>
+                    <p>Summer & Beach</p>
+                    <span class="category-count">9 items</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <p>Handpicked favorites just for you</p>
+            </div>
+            <div class="product-toolbar">
+                <div class="product-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="sneakers">Sneakers</button>
+                    <button class="filter-btn" data-filter="formal">Formal</button>
+                    <button class="filter-btn" data-filter="boots">Boots</button>
+                    <button class="filter-btn" data-filter="sandals">Sandals</button>
+                </div>
+                <div class="product-toolbar-right">
+                    <div class="price-filter">
+                        <label>Price: <span id="priceRangeLabel">$0 - $300</span></label>
+                        <input type="range" id="priceRange" min="0" max="300" value="300" step="10">
+                    </div>
+                    <div class="product-sort">
+                        <label for="sortSelect">Sort:</label>
+                        <select id="sortSelect">
+                            <option value="default">Default</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="name">Name A-Z</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+            <div class="load-more-container">
+                <button class="btn btn-outline-primary" id="loadMoreBtn">Load More Products <i class="fas fa-chevron-down"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recently Viewed -->
+    <section class="recently-viewed" id="recentlyViewed">
+        <div class="container">
+            <div class="section-header">
+                <h2>Recently Viewed</h2>
+                <p>Products you've checked out</p>
+            </div>
+            <div class="recently-grid" id="recentlyGrid">
+                <div class="recently-empty"><i class="fas fa-clock"></i><p>No recently viewed items</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600" alt="Shoe collection">
+                    <div class="about-image-overlay"><span>Since 2018</span></div>
+                </div>
+                <div class="about-text">
+                    <h2>Why Choose SoleStyle?</h2>
+                    <p>We're passionate about providing the best footwear experience. Our curated collection brings together quality, comfort, and style.</p>
+                    <div class="features">
+                        <div class="feature"><i class="fas fa-truck"></i><div><h4>Free Shipping</h4><p>On orders over $50</p></div></div>
+                        <div class="feature"><i class="fas fa-undo"></i><div><h4>Easy Returns</h4><p>30-day return policy</p></div></div>
+                        <div class="feature"><i class="fas fa-shield-alt"></i><div><h4>Secure Payment</h4><p>100% secure checkout</p></div></div>
+                        <div class="feature"><i class="fas fa-headset"></i><div><h4>24/7 Support</h4><p>Dedicated customer service</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Carousel -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <p>Real reviews from real customers</p>
+            </div>
+            <div class="reviews-carousel" id="reviewsCarousel">
+                <button class="review-arrow prev"><i class="fas fa-chevron-left"></i></button>
+                <div class="reviews-track" id="reviewsTrack">
+                    <div class="review-card"><div class="review-stars">★★★★★</div><p>"Absolutely love my new sneakers! Super comfortable and stylish. Fast shipping too!"</p><div class="review-author"><img src="https://randomuser.me/api/portraits/women/1.jpg" alt=""><div><h4>Sarah Johnson</h4><span>Verified Buyer</span></div></div></div>
+                    <div class="review-card"><div class="review-stars">★★★★★</div><p>"Best formal shoes I've ever owned. Perfect for the office. Highly recommend SoleStyle!"</p><div class="review-author"><img src="https://randomuser.me/api/portraits/men/2.jpg" alt=""><div><h4>Michael Chen</h4><span>Verified Buyer</span></div></div></div>
+                    <div class="review-card"><div class="review-stars">★★★★☆</div><p>"Great quality boots for hiking. Took them on a weekend trip and they held up perfectly."</p><div class="review-author"><img src="https://randomuser.me/api/portraits/women/3.jpg" alt=""><div><h4>Emily Rodriguez</h4><span>Verified Buyer</span></div></div></div>
+                    <div class="review-card"><div class="review-stars">★★★★★</div><p>"The customer service is outstanding! They helped me find the perfect size. Will shop again!"</p><div class="review-author"><img src="https://randomuser.me/api/portraits/men/4.jpg" alt=""><div><h4>David Park</h4><span>Verified Buyer</span></div></div></div>
+                    <div class="review-card"><div class="review-stars">★★★★★</div><p>"Sandals are super comfortable for beach days. Great quality for the price point."</p><div class="review-author"><img src="https://randomuser.me/api/portraits/women/5.jpg" alt=""><div><h4>Lisa Thompson</h4><span>Verified Buyer</span></div></div></div>
+                </div>
+                <button class="review-arrow next"><i class="fas fa-chevron-right"></i></button>
+                <div class="review-dots" id="reviewDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Counter Section -->
+    <section class="counter-section">
+        <div class="container">
+            <div class="counter-grid">
+                <div class="counter-item reveal"><i class="fas fa-shoe-prints"></i><div class="counter-value" data-target="5000">0</div><div class="counter-label">Pairs Sold</div></div>
+                <div class="counter-item reveal"><i class="fas fa-users"></i><div class="counter-value" data-target="2500">0</div><div class="counter-label">Happy Customers</div></div>
+                <div class="counter-item reveal"><i class="fas fa-star"></i><div class="counter-value" data-target="4.9">0</div><div class="counter-label">Average Rating</div></div>
+                <div class="counter-item reveal"><i class="fas fa-trophy"></i><div class="counter-value" data-target="15">0</div><div class="counter-label">Awards Won</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay in the Loop</h2>
+                <p>Subscribe to get exclusive offers, new arrivals, and style tips.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <div class="newsletter-input-group">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-primary">Subscribe <i class="fas fa-paper-plane"></i></button>
+                    </div>
+                    <label class="newsletter-checkbox"><input type="checkbox" checked> I agree to receive marketing emails</label>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header"><h2>Get in Touch</h2><p>We'd love to hear from you</p></div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><h4>Visit Us</h4><p>123 Fashion Street, NY 10001</p></div></div>
+                    <div class="contact-item"><i class="fas fa-phone"></i><div><h4>Call Us</h4><p>+1 (555) 123-4567</p><small>Mon-Fri 9AM-6PM</small></div></div>
+                    <div class="contact-item"><i class="fas fa-envelope"></i><div><h4>Email Us</h4><p>hello@solestyle.com</p><small>We reply within 24hrs</small></div></div>
+                    <div class="contact-item social-item"><i class="fas fa-share-alt"></i><div><h4>Follow Us</h4><div class="social-links"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-pinterest"></i></a></div></div></div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row"><input type="text" placeholder="Your Name" required><input type="email" placeholder="Your Email" required></div>
+                    <select><option value="">Select Subject</option><option>Order Inquiry</option><option>Returns & Exchanges</option><option>Product Question</option><option>Other</option></select>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message <i class="fas fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section"><h3><i class="fas fa-shoe-prints"></i> SoleStyle</h3><p>Your premium footwear destination. Quality shoes for every step of your journey.</p><div class="social-links"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-pinterest"></i></a></div></div>
+                <div class="footer-section"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#products">Products</a></li><li><a href="#about">About</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li></ul></div>
+                <div class="footer-section"><h4>Categories</h4><ul><li><a href="#" onclick="filterProducts('sneakers')">Sneakers</a></li><li><a href="#" onclick="filterProducts('formal')">Formal</a></li><li><a href="#" onclick="filterProducts('boots')">Boots</a></li><li><a href="#" onclick="filterProducts('sandals')">Sandals</a></li></ul></div>
+                <div class="footer-section"><h4>Customer Service</h4><ul><li><a href="#" onclick="openTrackModal()">Track Order</a></li><li><a href="#">Shipping Info</a></li><li><a href="#">Returns & Exchanges</a></li><li><a href="#">Size Guide</a></li><li><a href="#">FAQ</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SoleStyle. All rights reserved.</p>
+                <div class="payment-methods"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-amex"></i><i class="fab fa-cc-paypal"></i><i class="fab fa-cc-apple-pay"></i></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header"><h3>Shopping Cart <span id="cartItemCount">(0)</span></h3><button id="cartClose"><i class="fas fa-times"></i></button></div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-subtotal"><span>Subtotal:</span><span id="cartTotal">$0.00</span></div>
+            <div class="cart-shipping-note" id="cartShippingNote"><i class="fas fa-info-circle"></i><span>Free shipping on orders over $50</span></div>
+            <button class="btn btn-primary btn-block pulse-anim" id="checkoutBtn">Checkout <i class="fas fa-arrow-right"></i></button>
+            <button class="btn btn-block btn-continue" id="continueShopping">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Toasts -->
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMessage">Item added to cart!</span></div>
+    <div class="toast toast-undo" id="toastUndo"><i class="fas fa-trash-alt"></i><span id="toastUndoMessage">Item removed.</span><button id="undoBtn">Undo</button></div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99998"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
